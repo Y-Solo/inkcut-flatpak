@@ -110,7 +110,7 @@
      id="layer1"
      inkscape:label="Layer 1"
      inkscape:groupmode="layer"
-     transform="translate(128,128) scale(0.5714286) translate(-167.5,-47.5) translate(0,208)">
+     transform="translate(128,128) scale(0.6521739) translate(-194,-35.5) translate(0,208)">
     <path
        inkscape:connector-curvature="0"
        style="fill:#b3b3b3;stroke:#666666;stroke-width:4;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
@@ -156,16 +156,6 @@
        height="208.21297"
        x="0.39090198"
        y="-179.3773" />
-    <path
-       sodipodi:type="arc"
-       style="fill:#000000;fill-opacity:1;stroke:none;display:inline;filter:url(#filter9101)"
-       id="path9091"
-       sodipodi:cx="11.932427"
-       sodipodi:cy="21.027729"
-       sodipodi:rx="9.8111067"
-       sodipodi:ry="0.35355338"
-       d="m 21.743534,21.027729 a 9.8111067,0.35355338 0 1 1 -19.6222133,0 9.8111067,0.35355338 0 1 1 19.6222133,0 z"
-       transform="matrix(10.958577,0,0,10.958577,-3.4835339,-210.01194)" />
     <path
        inkscape:connector-curvature="0"
        style="opacity:0.2;fill:#ffffff;fill-opacity:1;stroke:none;display:inline"
