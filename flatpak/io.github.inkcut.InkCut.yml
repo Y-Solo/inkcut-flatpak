@@ -4,6 +4,8 @@ runtime-version: "51"
 sdk: org.gnome.Sdk
 command: inkcut
 separate-locales: false
+build-options:
+  no-debuginfo: true
 finish-args:
   - --share=ipc
   - --socket=wayland
