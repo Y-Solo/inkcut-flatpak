@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=InkCut
+GenericName=2D Plotter & Cutter Control
+Comment=Control vinyl cutters, plotters and engravers
+Exec=inkcut %F
+Icon=io.github.inkcut.InkCut
+Terminal=false
+Categories=Graphics;Engineering;
+MimeType=image/svg+xml;
+Keywords=plotter;cutter;vinyl;cnc;2D;Graphtec;Silhouette;
+StartupWMClass=inkcut

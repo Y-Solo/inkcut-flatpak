@@ -1,0 +1,40 @@
+id: io.github.inkcut.InkCut
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+command: inkcut
+separate-locales: false
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  # USB/serial access is required to drive the connected cutter
+  # (Graphtec FC2250 and Silhouette Cameo 3).
+  - --device=all
+  - --filesystem=xdg-desktop
+  - --filesystem=xdg-documents
+  - --filesystem=xdg-download
+  - --filesystem=xdg-music
+  - --filesystem=xdg-pictures
+  - --filesystem=xdg-public-share
+  - --filesystem=xdg-templates
+  - --filesystem=xdg-videos
+  - --filesystem=/run/media
+  - --env=QT_API=pyqt6
+modules:
+  - python3-build-deps.yaml
+  - python3-pyqt6.yaml
+  - python3-inkcut.yaml
+  - name: inkcut-data
+    buildsystem: simple
+    build-commands:
+      - install -Dm644 io.github.inkcut.InkCut.desktop /app/share/applications/io.github.inkcut.InkCut.desktop
+      - install -Dm644 io.github.inkcut.InkCut.metainfo.xml /app/share/metainfo/io.github.inkcut.InkCut.metainfo.xml
+      - install -Dm644 io.github.inkcut.InkCut.png /app/share/icons/hicolor/256x256/apps/io.github.inkcut.InkCut.png
+    sources:
+      - type: file
+        path: io.github.inkcut.InkCut.desktop
+      - type: file
+        path: io.github.inkcut.InkCut.metainfo.xml
+      - type: file
+        path: io.github.inkcut.InkCut.png

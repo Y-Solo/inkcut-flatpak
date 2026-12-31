@@ -1,0 +1,112 @@
+name: Build and publish InkCut Flatpak
+
+on:
+  schedule:
+    - cron: "43 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: inkcut-flatpak-publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Resolve latest InkCut release
+        id: update
+        run: |
+          python3 scripts/update-manifest.py
+          cat VERSION
+          if git diff --quiet -- flatpak/python3-inkcut.yaml flatpak/io.github.inkcut.InkCut.metainfo.xml VERSION; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit manifest update
+        if: steps.update.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add flatpak/python3-inkcut.yaml flatpak/io.github.inkcut.InkCut.metainfo.xml VERSION
+          git commit -m "Update InkCut to $(cat VERSION)"
+          git push
+
+      - name: Install Flatpak and GNOME 51 SDK
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends flatpak flatpak-builder ostree gnupg appstream
+          flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+          flatpak install --user --noninteractive -y flathub \
+            org.gnome.Sdk/x86_64/51 org.gnome.Platform/x86_64/51
+
+      - name: Import repository signing key
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+        run: |
+          if [ -z "$GPG_PRIVATE_KEY" ]; then
+            echo "GPG_PRIVATE_KEY secret is missing" >&2
+            exit 1
+          fi
+          echo "$GPG_PRIVATE_KEY" | gpg --batch --import
+          gpg --list-secret-keys --keyid-format LONG
+
+      - name: Build Flatpak repository
+        env:
+          GPG_KEY_ID: ${{ secrets.GPG_KEY_ID }}
+        run: |
+          if [ -z "$GPG_KEY_ID" ]; then
+            echo "GPG_KEY_ID secret is missing" >&2
+            exit 1
+          fi
+          flatpak-builder --user --force-clean --repo=repo \
+            --gpg-sign="$GPG_KEY_ID" \
+            --install-deps-from=flathub \
+            build-dir flatpak/io.github.inkcut.InkCut.yml
+          flatpak build-update-repo --gpg-sign="$GPG_KEY_ID" \
+            --title="InkCut (personal)" \
+            --comment="Personal InkCut Flatpak build" \
+            --description="Automatically updated from the official inkcut/inkcut PyPI releases." \
+            --homepage="https://github.com/${GITHUB_REPOSITORY}" \
+            --icon="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/flatpak/io.github.inkcut.InkCut.png" \
+            repo
+
+      - name: Prepare GitHub Pages content
+        env:
+          GPG_KEY_ID: ${{ secrets.GPG_KEY_ID }}
+        run: |
+          gpg --export "$GPG_KEY_ID" > repo/inkcut.gpg
+          GPG_B64="$(base64 -w0 repo/inkcut.gpg)"
+          PAGES_URL="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/"
+          cat > repo/inkcut.flatpakrepo <<EOF
+          [Flatpak Repo]
+          Title=InkCut (personal)
+          Url=${PAGES_URL}
+          Homepage=https://github.com/${GITHUB_REPOSITORY}
+          Comment=Personal InkCut Flatpak build
+          Description=Automatically updated from the official inkcut/inkcut PyPI releases.
+          Icon=https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/flatpak/io.github.inkcut.InkCut.png
+          GPGKey=${GPG_B64}
+          EOF
+          ls -la repo
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: repo
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
