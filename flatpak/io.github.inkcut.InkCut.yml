@@ -22,6 +22,7 @@ finish-args:
   - --filesystem=xdg-templates
   - --filesystem=xdg-videos
   - --filesystem=/run/media
+  - --persist=.config/inkcut
   - --env=QT_API=pyqt6
 modules:
   - python3-build-deps.yaml
@@ -32,11 +33,11 @@ modules:
     build-commands:
       - install -Dm644 io.github.inkcut.InkCut.desktop /app/share/applications/io.github.inkcut.InkCut.desktop
       - install -Dm644 io.github.inkcut.InkCut.metainfo.xml /app/share/metainfo/io.github.inkcut.InkCut.metainfo.xml
-      - install -Dm644 io.github.inkcut.InkCut.png /app/share/icons/hicolor/256x256/apps/io.github.inkcut.InkCut.png
+      - install -Dm644 io.github.inkcut.InkCut.svg /app/share/icons/hicolor/scalable/apps/io.github.inkcut.InkCut.svg
     sources:
       - type: file
         path: io.github.inkcut.InkCut.desktop
       - type: file
         path: io.github.inkcut.InkCut.metainfo.xml
       - type: file
-        path: io.github.inkcut.InkCut.png
+        path: io.github.inkcut.InkCut.svg

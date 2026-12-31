@@ -80,7 +80,7 @@ jobs:
             --comment="Personal InkCut Flatpak build" \
             --description="Automatically updated from the official inkcut/inkcut PyPI releases." \
             --homepage="https://github.com/${GITHUB_REPOSITORY}" \
-            --icon="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/flatpak/io.github.inkcut.InkCut.png" \
+            --icon="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/flatpak/io.github.inkcut.InkCut.svg" \
             repo
 
       - name: Prepare GitHub Pages content
@@ -97,7 +97,7 @@ jobs:
           Homepage=https://github.com/${GITHUB_REPOSITORY}
           Comment=Personal InkCut Flatpak build
           Description=Automatically updated from the official inkcut/inkcut PyPI releases.
-          Icon=https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/flatpak/io.github.inkcut.InkCut.png
+          Icon=https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/flatpak/io.github.inkcut.InkCut.svg
           GPGKey=${GPG_B64}
           EOF
           ls -la repo
