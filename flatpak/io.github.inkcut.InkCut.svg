@@ -110,7 +110,7 @@
      id="layer1"
      inkscape:label="Layer 1"
      inkscape:groupmode="layer"
-     transform="translate(0,208)">
+     transform="translate(128,128) scale(0.5714286) translate(-167.5,-47.5) translate(0,208)">
     <path
        inkscape:connector-curvature="0"
        style="fill:#b3b3b3;stroke:#666666;stroke-width:4;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
