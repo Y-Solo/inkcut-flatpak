@@ -1,7 +1,7 @@
 name: python3-pyqt6
 buildsystem: simple
 build-commands:
-  - pip3 install --verbose --exists-action=i --no-index --find-links="file://${PWD}" --prefix=${FLATPAK_DEST} "PyQt6==6.12.2" --no-build-isolation
+  - pip3 install --verbose --exists-action=i --ignore-installed --no-index --find-links="file://${PWD}" --prefix=${FLATPAK_DEST} "PyQt6==6.12.2" --no-build-isolation
 only-arches:
   - x86_64
 sources:
